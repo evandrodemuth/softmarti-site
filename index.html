@@ -1,0 +1,1828 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SoftMarti — Sistemas Personalizados para Automação Empresarial</title>
+    <meta name="description" content="Sistemas personalizados para automatizar processos e reduzir custos operacionais. Soluções sob medida para indústrias, transportadoras e empresas.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* ========== RESET & BASE ========== */
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --brand: #38bdf8;
+            --brand-dark: #0ea5e9;
+            --brand-light: #e0f2fe;
+            --brand-bg: #f0f9ff;
+            --text-primary: #0f172a;
+            --text-secondary: #475569;
+            --text-muted: #94a3b8;
+            --bg-white: #ffffff;
+            --bg-subtle: #f8fafc;
+            --bg-section: #f1f5f9;
+            --border: #e2e8f0;
+            --border-light: #f1f5f9;
+            --shadow-sm: 0 1px 2px rgba(0,0,0,0.04);
+            --shadow-md: 0 4px 16px rgba(0,0,0,0.06);
+            --shadow-lg: 0 12px 40px rgba(0,0,0,0.08);
+            --shadow-xl: 0 20px 60px rgba(0,0,0,0.1);
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --radius-lg: 16px;
+            --radius-xl: 24px;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            color: var(--text-primary);
+            background: var(--bg-white);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Space Grotesk', 'Inter', sans-serif;
+            line-height: 1.2;
+            letter-spacing: -0.02em;
+        }
+
+        a { text-decoration: none; color: inherit; }
+        img { max-width: 100%; display: block; }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* ========== NAVBAR ========== */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: rgba(255,255,255,0.8);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border-light);
+            transition: all 0.3s ease;
+        }
+
+        .navbar.scrolled {
+            background: rgba(255,255,255,0.95);
+            border-bottom-color: var(--border);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .navbar .container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 72px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo img {
+            height: 44px;
+            width: auto;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--text-secondary);
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover { color: var(--brand-dark); }
+
+        .nav-cta {
+            background: var(--text-primary);
+            color: white !important;
+            padding: 10px 20px;
+            border-radius: 100px;
+            font-size: 14px !important;
+            font-weight: 500 !important;
+            transition: all 0.2s !important;
+        }
+
+        .nav-cta:hover {
+            background: var(--brand-dark) !important;
+            color: white !important;
+            transform: translateY(-1px);
+        }
+
+        .mobile-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            padding: 4px;
+            background: none;
+            border: none;
+        }
+
+        .mobile-toggle span {
+            width: 22px;
+            height: 2px;
+            background: var(--text-primary);
+            border-radius: 2px;
+            transition: all 0.3s;
+        }
+
+        /* ========== HERO ========== */
+        .hero {
+            padding: 160px 0 100px;
+            background: var(--bg-white);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -200px;
+            right: -200px;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(56,189,248,0.08) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: -100px;
+            left: -100px;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(56,189,248,0.05) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .hero .container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+        }
+
+        .hero-content { position: relative; z-index: 1; }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--brand-light);
+            color: var(--brand-dark);
+            padding: 6px 16px;
+            border-radius: 100px;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 24px;
+            letter-spacing: 0.02em;
+        }
+
+        .hero-badge::before {
+            content: '';
+            width: 6px;
+            height: 6px;
+            background: var(--brand);
+            border-radius: 50%;
+            animation: pulse-dot 2s infinite;
+        }
+
+        @keyframes pulse-dot {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.4; }
+        }
+
+        .hero h1 {
+            font-size: 52px;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 20px;
+            line-height: 1.1;
+        }
+
+        .hero h1 em {
+            font-style: normal;
+            background: linear-gradient(135deg, var(--brand) 0%, var(--brand-dark) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero p {
+            font-size: 18px;
+            color: var(--text-secondary);
+            line-height: 1.7;
+            margin-bottom: 36px;
+            max-width: 500px;
+        }
+
+        .hero-actions {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--text-primary);
+            color: white;
+            padding: 16px 32px;
+            border-radius: 100px;
+            font-size: 15px;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-primary:hover {
+            background: var(--brand-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(14,165,233,0.3);
+        }
+
+        .btn-secondary {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: transparent;
+            color: var(--text-primary);
+            padding: 16px 32px;
+            border-radius: 100px;
+            font-size: 15px;
+            font-weight: 600;
+            border: 1.5px solid var(--border);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--brand);
+            color: var(--brand-dark);
+            transform: translateY(-2px);
+        }
+
+        .hero-visual {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero-graphic {
+            width: 100%;
+            max-width: 480px;
+            aspect-ratio: 1;
+            background: linear-gradient(135deg, var(--brand-light) 0%, var(--bg-subtle) 100%);
+            border-radius: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-graphic::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(circle at 30% 30%, rgba(56,189,248,0.15) 0%, transparent 50%),
+                radial-gradient(circle at 70% 70%, rgba(14,165,233,0.1) 0%, transparent 50%);
+        }
+
+        .hero-graphic img {
+            width: 260px;
+            height: auto;
+            position: relative;
+            z-index: 1;
+            filter: drop-shadow(0 8px 32px rgba(56,189,248,0.3));
+        }
+
+        .float-card {
+            position: absolute;
+            background: white;
+            border-radius: var(--radius-md);
+            padding: 16px 20px;
+            box-shadow: var(--shadow-lg);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 13px;
+            font-weight: 500;
+            z-index: 2;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .float-card:nth-child(2) { animation-delay: -2s; }
+        .float-card:nth-child(3) { animation-delay: -4s; }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .float-card.card-1 { top: 20%; left: -30px; }
+        .float-card.card-2 { bottom: 25%; right: -20px; }
+        .float-card.card-3 { bottom: 10%; left: 10px; }
+
+        .float-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .float-icon.green { background: #dcfce7; }
+        .float-icon.blue { background: var(--brand-light); }
+        .float-icon.purple { background: #f3e8ff; }
+
+        /* ========== SECTIONS COMMON ========== */
+        section { padding: 100px 0; }
+
+        .section-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--brand-dark);
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            margin-bottom: 16px;
+        }
+
+        .section-label::before {
+            content: '';
+            width: 20px;
+            height: 2px;
+            background: var(--brand);
+            border-radius: 2px;
+        }
+
+        .section-title {
+            font-size: 40px;
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+
+        .section-subtitle {
+            font-size: 18px;
+            color: var(--text-secondary);
+            max-width: 600px;
+            line-height: 1.7;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 64px;
+        }
+
+        .section-header .section-subtitle {
+            margin: 0 auto;
+        }
+
+        /* ========== PROBLEMS ========== */
+        .problems {
+            background: var(--bg-subtle);
+        }
+
+        .problems-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+        }
+
+        .problem-card {
+            background: var(--bg-white);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-lg);
+            padding: 32px 28px;
+            transition: all 0.3s;
+        }
+
+        .problem-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-md);
+            border-color: var(--brand);
+        }
+
+        .problem-icon {
+            width: 48px;
+            height: 48px;
+            background: #fef2f2;
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+
+        .problem-card h3 {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .problem-card p {
+            font-size: 14px;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        /* ========== SOLUTIONS ========== */
+        .solutions-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
+        }
+
+        .solution-card {
+            background: var(--bg-white);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 40px;
+            display: flex;
+            gap: 24px;
+            transition: all 0.3s;
+        }
+
+        .solution-card:hover {
+            border-color: var(--brand);
+            box-shadow: var(--shadow-md);
+            transform: translateY(-2px);
+        }
+
+        .solution-icon {
+            width: 52px;
+            height: 52px;
+            min-width: 52px;
+            background: var(--brand-light);
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .solution-card h3 {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .solution-card p {
+            font-size: 14px;
+            color: var(--text-secondary);
+            line-height: 1.7;
+        }
+
+        .solution-card ul {
+            list-style: none;
+            margin-top: 12px;
+        }
+
+        .solution-card ul li {
+            font-size: 14px;
+            color: var(--text-secondary);
+            padding: 4px 0;
+            padding-left: 20px;
+            position: relative;
+        }
+
+        .solution-card ul li::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 11px;
+            width: 6px;
+            height: 6px;
+            background: var(--brand);
+            border-radius: 50%;
+        }
+
+        /* ========== BENEFITS ========== */
+        .benefits {
+            background: var(--bg-subtle);
+        }
+
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+        }
+
+        .benefit-card {
+            text-align: center;
+            padding: 40px 24px;
+            background: var(--bg-white);
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--border-light);
+            transition: all 0.3s;
+        }
+
+        .benefit-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .benefit-number {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 48px;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--brand) 0%, var(--brand-dark) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 8px;
+            line-height: 1;
+        }
+
+        .benefit-card h3 {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .benefit-card p {
+            font-size: 14px;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        /* ========== SEGMENTS ========== */
+        .segments-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .segment-card {
+            background: var(--bg-white);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 32px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            transition: all 0.3s;
+        }
+
+        .segment-card:hover {
+            border-color: var(--brand);
+            box-shadow: var(--shadow-md);
+            transform: translateY(-2px);
+        }
+
+        .segment-icon {
+            width: 48px;
+            height: 48px;
+            min-width: 48px;
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--brand-light);
+        }
+
+        .segment-card h3 {
+            font-size: 15px;
+            font-weight: 600;
+        }
+
+        .segment-card p {
+            font-size: 13px;
+            color: var(--text-secondary);
+            margin-top: 2px;
+        }
+
+        /* ========== PROCESS ========== */
+        .process {
+            background: var(--bg-subtle);
+        }
+
+        .process-steps {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 32px;
+            position: relative;
+        }
+
+        .process-steps::before {
+            content: '';
+            position: absolute;
+            top: 36px;
+            left: 60px;
+            right: 60px;
+            height: 2px;
+            background: var(--border);
+        }
+
+        .process-step {
+            text-align: center;
+            position: relative;
+        }
+
+        .step-number {
+            width: 72px;
+            height: 72px;
+            margin: 0 auto 24px;
+            background: var(--bg-white);
+            border: 2px solid var(--brand);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--brand-dark);
+            position: relative;
+            z-index: 1;
+            transition: all 0.3s;
+        }
+
+        .process-step:hover .step-number {
+            background: var(--brand);
+            color: white;
+            transform: scale(1.1);
+        }
+
+        .process-step h3 {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .process-step p {
+            font-size: 14px;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        /* ========== CASE STUDY ========== */
+        .case-study-card {
+            background: var(--bg-white);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-xl);
+            padding: 60px;
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .case-study-card .quote-icon {
+            font-size: 48px;
+            color: var(--brand);
+            margin-bottom: 24px;
+            line-height: 1;
+        }
+
+        .case-study-card blockquote {
+            font-size: 20px;
+            color: var(--text-primary);
+            line-height: 1.7;
+            font-weight: 500;
+            margin-bottom: 24px;
+        }
+
+        .case-study-card .case-result {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #dcfce7;
+            color: #166534;
+            padding: 8px 20px;
+            border-radius: 100px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .case-tags {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 24px;
+        }
+
+        .case-tag {
+            background: var(--bg-subtle);
+            color: var(--text-secondary);
+            padding: 6px 14px;
+            border-radius: 100px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        /* ========== ABOUT ========== */
+        .about {
+            background: var(--bg-subtle);
+        }
+
+        .about .container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: start;
+        }
+
+        .about-content .section-label,
+        .about-content .section-title {
+            text-align: left;
+        }
+
+        .about-text {
+            font-size: 16px;
+            color: var(--text-secondary);
+            line-height: 1.8;
+            margin-bottom: 32px;
+        }
+
+        .values-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .value-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 16px;
+            background: var(--bg-white);
+            border-radius: var(--radius-sm);
+        }
+
+        .value-check {
+            width: 24px;
+            height: 24px;
+            min-width: 24px;
+            background: var(--brand-light);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: 2px;
+        }
+
+        .value-check svg {
+            width: 12px;
+            height: 12px;
+            color: var(--brand-dark);
+        }
+
+        .value-item span {
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--text-primary);
+        }
+
+        .about-cards {
+            display: grid;
+            gap: 20px;
+        }
+
+        .about-card {
+            background: var(--bg-white);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-lg);
+            padding: 28px;
+        }
+
+        .about-card h4 {
+            font-size: 15px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--brand-dark);
+        }
+
+        .about-card p {
+            font-size: 14px;
+            color: var(--text-secondary);
+            line-height: 1.7;
+        }
+
+        /* ========== CTA ========== */
+        .cta {
+            background: var(--text-primary);
+            color: white;
+            text-align: center;
+            padding: 100px 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background:
+                radial-gradient(circle at 20% 50%, rgba(56,189,248,0.15) 0%, transparent 50%),
+                radial-gradient(circle at 80% 50%, rgba(56,189,248,0.1) 0%, transparent 50%);
+        }
+
+        .cta .container {
+            position: relative;
+            z-index: 1;
+        }
+
+        .cta h2 {
+            font-size: 44px;
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+
+        .cta p {
+            font-size: 18px;
+            color: rgba(255,255,255,0.7);
+            margin-bottom: 40px;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta .btn-primary {
+            background: var(--brand);
+            font-size: 16px;
+            padding: 18px 40px;
+        }
+
+        .cta .btn-primary:hover {
+            background: var(--brand-dark);
+            box-shadow: 0 8px 30px rgba(56,189,248,0.4);
+        }
+
+        .cta-phrases {
+            display: flex;
+            justify-content: center;
+            gap: 32px;
+            margin-top: 48px;
+            flex-wrap: wrap;
+        }
+
+        .cta-phrase {
+            font-size: 14px;
+            color: rgba(255,255,255,0.5);
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .cta-phrase::before {
+            content: '';
+            width: 4px;
+            height: 4px;
+            background: var(--brand);
+            border-radius: 50%;
+        }
+
+        /* ========== CONTACT FORM ========== */
+        .contact {
+            padding: 100px 0 120px;
+        }
+
+        .contact .container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: start;
+        }
+
+        .contact-info h2 {
+            font-size: 36px;
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+
+        .contact-info > p {
+            font-size: 16px;
+            color: var(--text-secondary);
+            line-height: 1.7;
+            margin-bottom: 40px;
+        }
+
+        .contact-features {
+            display: grid;
+            gap: 20px;
+        }
+
+        .contact-feature {
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+        }
+
+        .contact-feature-icon {
+            width: 44px;
+            height: 44px;
+            min-width: 44px;
+            background: var(--brand-light);
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .contact-feature h4 {
+            font-size: 15px;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .contact-feature p {
+            font-size: 13px;
+            color: var(--text-secondary);
+        }
+
+        .form-card {
+            background: var(--bg-white);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-xl);
+            padding: 48px;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .form-card h3 {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .form-card > p {
+            font-size: 14px;
+            color: var(--text-secondary);
+            margin-bottom: 32px;
+        }
+
+        .form-grid {
+            display: grid;
+            gap: 16px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--text-primary);
+            margin-bottom: 6px;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1.5px solid var(--border);
+            border-radius: var(--radius-sm);
+            font-size: 14px;
+            font-family: 'Inter', sans-serif;
+            color: var(--text-primary);
+            background: var(--bg-white);
+            transition: all 0.2s;
+            outline: none;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: var(--brand);
+            box-shadow: 0 0 0 3px rgba(56,189,248,0.1);
+        }
+
+        .form-group textarea { resize: vertical; min-height: 100px; }
+
+        .form-group input::placeholder,
+        .form-group textarea::placeholder {
+            color: var(--text-muted);
+        }
+
+        .form-submit {
+            width: 100%;
+            background: var(--text-primary);
+            color: white;
+            padding: 16px;
+            border: none;
+            border-radius: var(--radius-sm);
+            font-size: 15px;
+            font-weight: 600;
+            font-family: 'Inter', sans-serif;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 8px;
+        }
+
+        .form-submit:hover {
+            background: var(--brand-dark);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        /* ========== FOOTER ========== */
+        .footer {
+            background: var(--text-primary);
+            color: rgba(255,255,255,0.7);
+            padding: 60px 0 32px;
+        }
+
+        .footer-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            padding-bottom: 40px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            margin-bottom: 32px;
+        }
+
+        .footer-brand p {
+            font-size: 14px;
+            max-width: 300px;
+            line-height: 1.7;
+            margin-top: 16px;
+        }
+
+        .footer-links h4 {
+            color: white;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 16px;
+        }
+
+        .footer-links ul {
+            list-style: none;
+            display: grid;
+            gap: 10px;
+        }
+
+        .footer-links a {
+            font-size: 13px;
+            color: rgba(255,255,255,0.5);
+            transition: color 0.2s;
+        }
+
+        .footer-links a:hover { color: var(--brand); }
+
+        .footer-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 13px;
+            color: rgba(255,255,255,0.4);
+        }
+
+        /* ========== WHATSAPP BUTTON ========== */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 28px;
+            right: 28px;
+            z-index: 999;
+            width: 60px;
+            height: 60px;
+            background: #25d366;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 20px rgba(37,211,102,0.4);
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 28px rgba(37,211,102,0.5);
+        }
+
+        .whatsapp-float svg {
+            width: 28px;
+            height: 28px;
+            fill: white;
+        }
+
+        /* ========== ANIMATIONS ========== */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ========== RESPONSIVE ========== */
+        @media (max-width: 1024px) {
+            .hero .container { grid-template-columns: 1fr; gap: 60px; }
+            .hero-visual { order: -1; }
+            .hero h1 { font-size: 40px; }
+            .hero-graphic { max-width: 360px; margin: 0 auto; }
+            .problems-grid { grid-template-columns: repeat(2, 1fr); }
+            .solutions-grid { grid-template-columns: 1fr; }
+            .benefits-grid { grid-template-columns: repeat(2, 1fr); }
+            .process-steps { grid-template-columns: repeat(2, 1fr); }
+            .process-steps::before { display: none; }
+            .about .container { grid-template-columns: 1fr; gap: 48px; }
+            .contact .container { grid-template-columns: 1fr; gap: 48px; }
+            .section-title { font-size: 32px; }
+            .cta h2 { font-size: 32px; }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .mobile-toggle { display: flex; }
+            .hero { padding: 120px 0 60px; }
+            .hero h1 { font-size: 32px; }
+            .hero p { font-size: 16px; }
+            .hero-actions { flex-direction: column; align-items: flex-start; }
+            .problems-grid { grid-template-columns: 1fr; }
+            .benefits-grid { grid-template-columns: 1fr; }
+            .segments-grid { grid-template-columns: 1fr; }
+            .process-steps { grid-template-columns: 1fr; gap: 24px; }
+            .values-grid { grid-template-columns: 1fr; }
+            .form-row { grid-template-columns: 1fr; }
+            .form-card { padding: 32px 24px; }
+            .footer-top { flex-direction: column; gap: 32px; }
+            .footer-bottom { flex-direction: column; gap: 8px; text-align: center; }
+            .cta-phrases { flex-direction: column; align-items: center; }
+            .float-card { display: none; }
+            section { padding: 64px 0; }
+            .case-study-card { padding: 32px; }
+            .case-study-card blockquote { font-size: 16px; }
+
+            /* Mobile menu */
+            .nav-links.active {
+                display: flex;
+                flex-direction: column;
+                position: absolute;
+                top: 72px;
+                left: 0;
+                right: 0;
+                background: white;
+                padding: 24px;
+                gap: 16px;
+                border-bottom: 1px solid var(--border);
+                box-shadow: var(--shadow-md);
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container { padding: 0 16px; }
+            .hero h1 { font-size: 28px; }
+            .section-title { font-size: 28px; }
+            .cta h2 { font-size: 28px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar" id="navbar">
+        <div class="container">
+            <a href="#" class="logo">
+                <img src="logo_claro.jpeg" alt="SoftMarti">
+            </a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#solucoes">Soluções</a></li>
+                <li><a href="#segmentos">Segmentos</a></li>
+                <li><a href="#processo">Como Funciona</a></li>
+                <li><a href="#sobre">Sobre</a></li>
+                <li><a href="#contato" class="nav-cta">Fale Conosco</a></li>
+            </ul>
+            <button class="mobile-toggle" id="mobileToggle" aria-label="Menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero" id="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-badge">Automação Empresarial</div>
+                <h1>Sistemas personalizados para <em>automatizar</em> e <em>escalar</em> sua operação</h1>
+                <p>Soluções sob medida para indústrias, transportadoras e empresas que precisam de controle, eficiência e dados em tempo real.</p>
+                <div class="hero-actions">
+                    <a href="#contato" class="btn-primary">
+                        Diagnóstico Gratuito
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </a>
+                    <a href="#solucoes" class="btn-secondary">Ver Soluções</a>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="hero-graphic">
+                    <img src="logo_claro.jpeg" alt="SoftMarti" style="width:260px;height:auto;position:relative;z-index:1;filter:drop-shadow(0 8px 32px rgba(56,189,248,0.3));">
+                </div>
+                <div class="float-card card-1">
+                    <div class="float-icon green">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+                    </div>
+                    <div>
+                        <div style="font-weight:600;font-size:14px;">Processos Otimizados</div>
+                        <div style="font-size:12px;color:var(--text-muted);">Automação inteligente</div>
+                    </div>
+                </div>
+                <div class="float-card card-2">
+                    <div class="float-icon blue">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0ea5e9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 20V10M12 20V4M6 20v-6"/></svg>
+                    </div>
+                    <div>
+                        <div style="font-weight:600;font-size:14px;">Dados em Tempo Real</div>
+                        <div style="font-size:12px;color:var(--text-muted);">Dashboards inteligentes</div>
+                    </div>
+                </div>
+                <div class="float-card card-3">
+                    <div class="float-icon purple">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#9333ea" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+                    </div>
+                    <div>
+                        <div style="font-weight:600;font-size:14px;">Integração Total</div>
+                        <div style="font-size:12px;color:var(--text-muted);">APIs, ERPs, WhatsApp</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROBLEMS -->
+    <section class="problems" id="problemas">
+        <div class="container">
+            <div class="section-header reveal">
+                <div class="section-label">Identificação</div>
+                <h2 class="section-title">Sua empresa enfrenta esses desafios?</h2>
+                <p class="section-subtitle">Antes de contratar mais pessoas, automatize seus processos.</p>
+            </div>
+            <div class="problems-grid">
+                <div class="problem-card reveal">
+                    <div class="problem-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ef4444" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>
+                    </div>
+                    <h3>Falta de controle operacional</h3>
+                    <p>Processos desorganizados que geram retrabalho e perda de tempo em atividades que poderiam ser automatizadas.</p>
+                </div>
+                <div class="problem-card reveal">
+                    <div class="problem-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ef4444" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+                    </div>
+                    <h3>Dependência de planilhas</h3>
+                    <p>Dados espalhados em múltiplas planilhas sem integração, dificultando a visão geral do negócio.</p>
+                </div>
+                <div class="problem-card reveal">
+                    <div class="problem-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ef4444" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M15 9l-6 6M9 9l6 6"/></svg>
+                    </div>
+                    <h3>Erros e retrabalho</h3>
+                    <p>Processos manuais propensos a falhas humanas que custam tempo e dinheiro à operação.</p>
+                </div>
+                <div class="problem-card reveal">
+                    <div class="problem-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ef4444" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12,6 12,12 16,14"/></svg>
+                    </div>
+                    <h3>Sem dados em tempo real</h3>
+                    <p>Decisões sendo tomadas sem informações atualizadas, comprometendo a estratégia do negócio.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SOLUTIONS -->
+    <section class="solutions" id="solucoes">
+        <div class="container">
+            <div class="section-header reveal">
+                <div class="section-label">Soluções</div>
+                <h2 class="section-title">Tecnologia sob medida para sua operação</h2>
+                <p class="section-subtitle">Cada solução é desenvolvida para a realidade específica do seu negócio.</p>
+            </div>
+            <div class="solutions-grid">
+                <div class="solution-card reveal">
+                    <div class="solution-icon">
+                        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0ea5e9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13" rx="2"/><polyline points="16,8 20,8 23,11 23,16 20,16"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/><path d="M8 16h8"/></svg>
+                    </div>
+                    <div>
+                        <h3>Sistemas Logísticos</h3>
+                        <p>Controle completo da sua operação de transporte e entregas.</p>
+                        <ul>
+                            <li>Controle de entregas</li>
+                            <li>Gestão de frota</li>
+                            <li>Monitoramento operacional</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="solution-card reveal">
+                    <div class="solution-icon">
+                        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0ea5e9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+                    </div>
+                    <div>
+                        <h3>Sistemas Industriais</h3>
+                        <p>Automação e rastreabilidade para sua linha de produção.</p>
+                        <ul>
+                            <li>Controle de produção</li>
+                            <li>Rastreabilidade</li>
+                            <li>Relatórios automáticos</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="solution-card reveal">
+                    <div class="solution-icon">
+                        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0ea5e9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 20V10M12 20V4M6 20v-6"/></svg>
+                    </div>
+                    <div>
+                        <h3>Dashboards Inteligentes</h3>
+                        <p>Dados em tempo real para decisões estratégicas.</p>
+                        <ul>
+                            <li>Indicadores em tempo real</li>
+                            <li>Relatórios inteligentes</li>
+                            <li>Métricas de desempenho</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="solution-card reveal">
+                    <div class="solution-icon">
+                        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0ea5e9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+                    </div>
+                    <div>
+                        <h3>Integrações</h3>
+                        <p>Conectamos seu sistema com as ferramentas que você já utiliza.</p>
+                        <ul>
+                            <li>ERPs existentes</li>
+                            <li>APIs externas</li>
+                            <li>WhatsApp Business</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BENEFITS -->
+    <section class="benefits" id="beneficios">
+        <div class="container">
+            <div class="section-header reveal">
+                <div class="section-label">Resultados</div>
+                <h2 class="section-title">Benefícios reais para sua empresa</h2>
+                <p class="section-subtitle">Reduza erros e tenha controle total da operação.</p>
+            </div>
+            <div class="benefits-grid">
+                <div class="benefit-card reveal">
+                    <div class="benefit-number">&#8595;40%</div>
+                    <h3>Redução de Custos</h3>
+                    <p>Menos retrabalho, menos erros manuais, menos gastos desnecessários.</p>
+                </div>
+                <div class="benefit-card reveal">
+                    <div class="benefit-number">&#8593;3x</div>
+                    <h3>Mais Produtividade</h3>
+                    <p>Automação de processos repetitivos libera sua equipe para o que importa.</p>
+                </div>
+                <div class="benefit-card reveal">
+                    <div class="benefit-number">100%</div>
+                    <h3>Controle Total</h3>
+                    <p>Visibilidade completa de todas as operações em um só lugar.</p>
+                </div>
+                <div class="benefit-card reveal">
+                    <div class="benefit-number">&#8734;</div>
+                    <h3>Escalabilidade</h3>
+                    <p>Sistemas que crescem junto com sua empresa sem limitações.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SEGMENTS -->
+    <section class="segments" id="segmentos">
+        <div class="container">
+            <div class="section-header reveal">
+                <div class="section-label">Segmentos</div>
+                <h2 class="section-title">Quem atendemos</h2>
+                <p class="section-subtitle">Experiência comprovada em diversos setores da economia.</p>
+            </div>
+            <div class="segments-grid">
+                <div class="segment-card reveal">
+                    <div class="segment-icon">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0ea5e9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13" rx="2"/><polyline points="16,8 20,8 23,11 23,16 20,16"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/><path d="M8 16h8"/></svg>
+                    </div>
+                    <div>
+                        <h3>Transportadoras</h3>
+                        <p>Gestão de frota, entregas e operações</p>
+                    </div>
+                </div>
+                <div class="segment-card reveal">
+                    <div class="segment-icon">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0ea5e9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 20h20M5 20V8l7-5 7 5v12"/><path d="M9 20v-6h6v6"/><path d="M9 12h6"/></svg>
+                    </div>
+                    <div>
+                        <h3>Indústrias</h3>
+                        <p>Controle de produção e rastreabilidade</p>
+                    </div>
+                </div>
+                <div class="segment-card reveal">
+                    <div class="segment-icon">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0ea5e9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="23,4 23,10 17,10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+                    </div>
+                    <div>
+                        <h3>Reciclagem e Resíduos</h3>
+                        <p>Gestão de coleta e processamento</p>
+                    </div>
+                </div>
+                <div class="segment-card reveal">
+                    <div class="segment-icon">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0ea5e9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22c4-4 8-7.5 8-12A8 8 0 0 0 4 10c0 4.5 4 8 8 12z"/><circle cx="12" cy="10" r="3"/></svg>
+                    </div>
+                    <div>
+                        <h3>Madeireiras e Biomassa</h3>
+                        <p>Controle de matéria-prima e produção</p>
+                    </div>
+                </div>
+                <div class="segment-card reveal">
+                    <div class="segment-icon">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0ea5e9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/><path d="M12 12v4"/><path d="M2 12h20"/></svg>
+                    </div>
+                    <div>
+                        <h3>Distribuidoras</h3>
+                        <p>Logística e gestão de estoque</p>
+                    </div>
+                </div>
+                <div class="segment-card reveal">
+                    <div class="segment-icon">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0ea5e9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-4h6v4"/><path d="M10 10h1M14 10h-1"/></svg>
+                    </div>
+                    <div>
+                        <h3>Construção Civil</h3>
+                        <p>Controle de obras e materiais</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROCESS -->
+    <section class="process" id="processo">
+        <div class="container">
+            <div class="section-header reveal">
+                <div class="section-label">Processo</div>
+                <h2 class="section-title">Como funciona</h2>
+                <p class="section-subtitle">Um processo simples e transparente do início ao fim.</p>
+            </div>
+            <div class="process-steps">
+                <div class="process-step reveal">
+                    <div class="step-number">1</div>
+                    <h3>Diagnóstico Gratuito</h3>
+                    <p>Entendemos sua operação, seus processos e identificamos oportunidades de melhoria.</p>
+                </div>
+                <div class="process-step reveal">
+                    <div class="step-number">2</div>
+                    <h3>Desenvolvimento</h3>
+                    <p>Criamos a solução sob medida, adaptada à realidade e às necessidades do seu negócio.</p>
+                </div>
+                <div class="process-step reveal">
+                    <div class="step-number">3</div>
+                    <h3>Implantação Assistida</h3>
+                    <p>Acompanhamos cada etapa da implantação para garantir uma transição suave.</p>
+                </div>
+                <div class="process-step reveal">
+                    <div class="step-number">4</div>
+                    <h3>Suporte Contínuo</h3>
+                    <p>Atendimento próximo e ágil para manter seu sistema sempre funcionando.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CASE STUDY -->
+    <section class="case-study" id="casos">
+        <div class="container">
+            <div class="section-header reveal">
+                <div class="section-label">Caso de Uso</div>
+                <h2 class="section-title">Resultados que falam por si</h2>
+            </div>
+            <div class="case-study-card reveal">
+                <div class="quote-icon">&ldquo;</div>
+                <blockquote>Sistema de gestão logística que reduziu erros operacionais e permitiu acompanhamento em tempo real de toda a cadeia de entregas.</blockquote>
+                <div class="case-result">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2 8l4 4 8-8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    Redução significativa de erros operacionais
+                </div>
+                <div class="case-tags">
+                    <span class="case-tag">Logística</span>
+                    <span class="case-tag">Tempo Real</span>
+                    <span class="case-tag">Automação</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="about" id="sobre">
+        <div class="container">
+            <div class="about-content reveal">
+                <div class="section-label">Sobre Nós</div>
+                <h2 class="section-title">Quem é a SoftMarti</h2>
+                <p class="about-text">Somos uma empresa especializada no desenvolvimento de sistemas personalizados para automação de processos empresariais. Atuamos ajudando comércios, indústrias e logísticas a reduzirem custos, aumentarem a eficiência e terem controle total de suas operações.</p>
+                <p class="about-text">Nosso foco é entender a realidade de cada cliente e criar soluções personalizadas, garantindo resultados práticos e mensuráveis.</p>
+                <div class="values-grid">
+                    <div class="value-item">
+                        <div class="value-check">
+                            <svg viewBox="0 0 16 16" fill="none"><path d="M2 8l4 4 8-8" stroke="#0ea5e9" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        </div>
+                        <span>Transparência nas relações</span>
+                    </div>
+                    <div class="value-item">
+                        <div class="value-check">
+                            <svg viewBox="0 0 16 16" fill="none"><path d="M2 8l4 4 8-8" stroke="#0ea5e9" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        </div>
+                        <span>Compromisso com resultados</span>
+                    </div>
+                    <div class="value-item">
+                        <div class="value-check">
+                            <svg viewBox="0 0 16 16" fill="none"><path d="M2 8l4 4 8-8" stroke="#0ea5e9" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        </div>
+                        <span>Soluções sob medida</span>
+                    </div>
+                    <div class="value-item">
+                        <div class="value-check">
+                            <svg viewBox="0 0 16 16" fill="none"><path d="M2 8l4 4 8-8" stroke="#0ea5e9" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        </div>
+                        <span>Inovação com foco prático</span>
+                    </div>
+                    <div class="value-item">
+                        <div class="value-check">
+                            <svg viewBox="0 0 16 16" fill="none"><path d="M2 8l4 4 8-8" stroke="#0ea5e9" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        </div>
+                        <span>Atendimento humanizado</span>
+                    </div>
+                    <div class="value-item">
+                        <div class="value-check">
+                            <svg viewBox="0 0 16 16" fill="none"><path d="M2 8l4 4 8-8" stroke="#0ea5e9" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        </div>
+                        <span>Suporte próximo e ágil</span>
+                    </div>
+                </div>
+            </div>
+            <div class="about-cards reveal">
+                <div class="about-card">
+                    <h4>Nossa Missão</h4>
+                    <p>Transformar operações empresariais por meio da tecnologia, criando sistemas inteligentes que simplificam processos, reduzem falhas e aumentam a produtividade.</p>
+                </div>
+                <div class="about-card">
+                    <h4>Nossa Visão</h4>
+                    <p>Ser referência em automação empresarial e desenvolvimento de sistemas personalizados, reconhecida pela confiabilidade, proximidade com o cliente e resultados reais.</p>
+                </div>
+                <div class="about-card">
+                    <h4>Nosso Compromisso</h4>
+                    <p>A tecnologia só faz sentido quando gera resultados reais. Cada solução tem como objetivo aumentar a eficiência, reduzir retrabalho e otimizar tempo e recursos.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta">
+        <div class="container reveal">
+            <h2>Pronto para automatizar<br>sua operação?</h2>
+            <p>Agende um diagnóstico gratuito e descubra como podemos otimizar seus processos.</p>
+            <a href="#contato" class="btn-primary">
+                Agendar Diagnóstico Gratuito
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <div class="cta-phrases">
+                <span class="cta-phrase">Antes de contratar mais pessoas, automatize seus processos</span>
+                <span class="cta-phrase">Dados em tempo real para decisões estratégicas</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="contact" id="contato">
+        <div class="container">
+            <div class="contact-info reveal">
+                <div class="section-label">Contato</div>
+                <h2>Vamos conversar sobre o seu projeto?</h2>
+                <p>Preencha o formulário e nossa equipe entrará em contato para agendar seu diagnóstico gratuito.</p>
+                <div class="contact-features">
+                    <div class="contact-feature">
+                        <div class="contact-feature-icon">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0ea5e9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                        </div>
+                        <div>
+                            <h4>Diagnóstico Gratuito</h4>
+                            <p>Analisamos sua operação sem compromisso</p>
+                        </div>
+                    </div>
+                    <div class="contact-feature">
+                        <div class="contact-feature-icon">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0ea5e9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12,6 12,12 16,14"/></svg>
+                        </div>
+                        <div>
+                            <h4>Resposta Rápida</h4>
+                            <p>Retornamos em até 24 horas úteis</p>
+                        </div>
+                    </div>
+                    <div class="contact-feature">
+                        <div class="contact-feature-icon">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0ea5e9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                        </div>
+                        <div>
+                            <h4>Sem Compromisso</h4>
+                            <p>Sem taxas ocultas, sem contrato obrigatório</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="form-card reveal">
+                <h3>Solicite seu diagnóstico</h3>
+                <p>Preencha os dados abaixo e entraremos em contato.</p>
+                <form class="form-grid" id="contactForm" onsubmit="handleSubmit(event)">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="nome">Nome</label>
+                            <input type="text" id="nome" name="nome" placeholder="Seu nome completo" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="empresa">Empresa</label>
+                            <input type="text" id="empresa" name="empresa" placeholder="Nome da empresa" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="segmento">Segmento</label>
+                            <select id="segmento" name="segmento" required>
+                                <option value="" disabled selected>Selecione o segmento</option>
+                                <option value="transportadora">Transportadora</option>
+                                <option value="industria">Indústria</option>
+                                <option value="reciclagem">Reciclagem e Resíduos</option>
+                                <option value="madeireira">Madeireira e Biomassa</option>
+                                <option value="distribuidora">Distribuidora</option>
+                                <option value="construcao">Construção Civil</option>
+                                <option value="outro">Outro</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="whatsapp">WhatsApp</label>
+                            <input type="tel" id="whatsapp" name="whatsapp" placeholder="(00) 00000-0000" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="desafio">Qual seu maior desafio hoje?</label>
+                        <textarea id="desafio" name="desafio" placeholder="Descreva brevemente o principal desafio da sua operação..." required></textarea>
+                    </div>
+                    <button type="submit" class="form-submit">Quero Automatizar Minha Operação</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-top">
+                <div class="footer-brand">
+                    <div class="logo">
+                        <img src="logo_claro.jpeg" alt="SoftMarti" style="height:40px;filter:brightness(0) invert(1);">
+                    </div>
+                    <p>Sistemas personalizados para automação de processos empresariais.</p>
+                </div>
+                <div class="footer-links">
+                    <h4>Navegação</h4>
+                    <ul>
+                        <li><a href="#solucoes">Soluções</a></li>
+                        <li><a href="#segmentos">Segmentos</a></li>
+                        <li><a href="#processo">Como Funciona</a></li>
+                        <li><a href="#sobre">Sobre</a></li>
+                        <li><a href="#contato">Contato</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Soluções</h4>
+                    <ul>
+                        <li><a href="#solucoes">Sistemas Logísticos</a></li>
+                        <li><a href="#solucoes">Sistemas Industriais</a></li>
+                        <li><a href="#solucoes">Dashboards</a></li>
+                        <li><a href="#solucoes">Integrações</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span>&copy; 2025 SoftMarti Solutions. Todos os direitos reservados.</span>
+                <span>Desenvolvido com dedicação pela equipe SoftMarti</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WHATSAPP FLOAT -->
+    <a href="https://wa.me/5500000000000" target="_blank" rel="noopener" class="whatsapp-float" aria-label="Fale pelo WhatsApp">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+        </svg>
+    </a>
+
+    <script>
+        // Navbar scroll effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            navbar.classList.toggle('scrolled', window.scrollY > 20);
+        });
+
+        // Mobile menu toggle
+        const mobileToggle = document.getElementById('mobileToggle');
+        const navLinks = document.getElementById('navLinks');
+        mobileToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+
+        // Close mobile menu on link click
+        navLinks.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+            });
+        });
+
+        // Scroll reveal animation
+        const revealElements = document.querySelectorAll('.reveal');
+        const revealOnScroll = () => {
+            revealElements.forEach(el => {
+                const rect = el.getBoundingClientRect();
+                if (rect.top < window.innerHeight - 80) {
+                    el.classList.add('active');
+                }
+            });
+        };
+        window.addEventListener('scroll', revealOnScroll);
+        window.addEventListener('load', revealOnScroll);
+
+        // WhatsApp mask
+        const whatsappInput = document.getElementById('whatsapp');
+        whatsappInput.addEventListener('input', (e) => {
+            let value = e.target.value.replace(/\D/g, '');
+            if (value.length > 11) value = value.slice(0, 11);
+            if (value.length > 7) {
+                value = `(${value.slice(0,2)}) ${value.slice(2,7)}-${value.slice(7)}`;
+            } else if (value.length > 2) {
+                value = `(${value.slice(0,2)}) ${value.slice(2)}`;
+            } else if (value.length > 0) {
+                value = `(${value}`;
+            }
+            e.target.value = value;
+        });
+
+        // Form submission
+        function handleSubmit(e) {
+            e.preventDefault();
+            const form = e.target;
+            const nome = form.nome.value;
+            const empresa = form.empresa.value;
+            const segmento = form.segmento.value;
+            const whatsapp = form.whatsapp.value;
+            const desafio = form.desafio.value;
+
+            const message = encodeURIComponent(
+                `Olá! Vim pelo site da SoftMarti.\n\n` +
+                `*Nome:* ${nome}\n` +
+                `*Empresa:* ${empresa}\n` +
+                `*Segmento:* ${segmento}\n` +
+                `*WhatsApp:* ${whatsapp}\n` +
+                `*Desafio:* ${desafio}`
+            );
+
+            window.open(`https://wa.me/5500000000000?text=${message}`, '_blank');
+        }
+    </script>
+
+</body>
+</html>
